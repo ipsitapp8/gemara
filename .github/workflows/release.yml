@@ -2,10 +2,12 @@
 name: "Release"
 on:
   workflow_dispatch:
-  pull_request_target:
-    types: [closed]
+  push:
     branches:
       - main
+concurrency:
+  group: release
+  cancel-in-progress: false
 jobs:
   release:
     permissions:
@@ -32,6 +34,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.release.outputs.full-tag }}
           fetch-depth: 0
           persist-credentials: false
       - name: Setup Cue
