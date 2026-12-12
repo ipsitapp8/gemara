@@ -1,0 +1,28 @@
+%% Gemara seven-layer model, as described at https://gemara.openssf.org/model/
+%% Layer names and the artifact-to-layer mapping come from the website (model pages and
+%% schema-nav.yml in gemaraproj/website). Edge labels paraphrase the model pages; see blog/README.md.
+flowchart LR
+  subgraph DEF["Definition layers: produce documents"]
+    direction LR
+    L1["Layer 1<br/>Vectors and Guidance<br/>VectorCatalog<br/>GuidanceCatalog<br/>PrincipleCatalog"]
+    L2["Layer 2<br/>Threats and Controls<br/>CapabilityCatalog<br/>ThreatCatalog<br/>ControlCatalog"]
+    L3["Layer 3<br/>Risk and Policy<br/>RiskCatalog<br/>Policy"]
+    L1 -->|"referenced by"| L2
+    L2 -->|"imported by"| L3
+  end
+
+  L4(["Layer 4<br/>Sensitive activities<br/>no artifact; actions<br/>that might introduce risk"])
+  L3 -->|"defines what<br/>is acceptable"| L4
+
+  subgraph MEAS["Measurement layers: produce timestamped logs"]
+    direction LR
+    L7["Layer 7<br/>Audit and Continuous<br/>Monitoring<br/>AuditLog"]
+    L5["Layer 5<br/>Intent and Behavioral<br/>Evaluation<br/>EvaluationLog"]
+    L6["Layer 6<br/>Preventive and Remediative<br/>Enforcement<br/>EnforcementLog"]
+    L7 -.->|"reviews"| L5
+    L5 -->|"noncompliance<br/>findings"| L6
+  end
+
+  L7 -.->|"reviews"| L6
+  L5 -.->|"tests conformance with"| L3
+  L5 -.->|"inspects"| L4
